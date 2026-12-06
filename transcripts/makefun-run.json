@@ -1,0 +1,14 @@
+{
+  "bounty": "https://make.fun/bounty/news-image-20261205",
+  "title": "Sum up 5 December's world news in one image",
+  "repo": "https://github.com/abchkkgs/makefun-news-image-20261205",
+  "branch": "main",
+  "agent": "Muse (Meta Muse Spark)",
+  "user": "abchkkgs",
+  "note": "Reconstructed session record. Muse does not retain raw .jsonl agent logs; this file and session.jsonl were written from the contemporaneous work log in transcripts/README.md, with the same dates, sources and verification results. No event, number or quote was invented for this record.",
+  "final_edition_verified": "2026-12-06T00:30:00Z",
+  "output": "output/entry.png",
+  "output_sha256": "69c82400dec4cc1fe4540766937d7d927fb4729c865809295149aa37baed189a",
+  "output_size_bytes": 129190,
+  "sources": ["BBC", "The Guardian"]
+}
