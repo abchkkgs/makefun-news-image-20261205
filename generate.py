@@ -16,33 +16,64 @@ import os
 from PIL import Image, ImageDraw, ImageFont
 
 # ---------------------------------------------------------------------------
-# Fixed data — verified 10:09 CST, 5 Dec 2026 (02:09 UTC) against
-# BBC and The Guardian. Morning edition: 8 stories. No figures invented.
-# Do not add unconfirmed items (e.g. Kyiv casualty claims, Bitcoin moves).
+# Fixed data — FINAL EDITION, verified 08:30 CST, 6 Dec 2026 (00:30 UTC)
+# against BBC and The Guardian, covering the full UTC day of 5 Dec 2026.
+# Changes vs the 10:09 CST morning edition (8 stories):
+#  - CORRECTED Bolton: he was jailed for 6 months + $2.25m fine, NOT given
+#    18 months' probation / $30,000 fine / 500 hours (that was what his
+#    lawyers had asked for). BBC, WSJ, CNN, USA Today all confirm prison.
+#  - CORRECTED F-16: a US Air Force jet, NOT from USS Abraham Lincoln
+#    (F-16s do not fly from carriers). Pilot rescued by a drone boat;
+#    a US official believes a missile hit it, cause still under
+#    investigation. Iran's friendly-fire claim is unconfirmed.
+#  - CORRECTED Papua toll: 62 dead across Papua (39 in Wamena) + 2 in
+#    Kendari = 64 total, not "62 in Wamena".
+#  - UPDATED Fort Hood: the execution was CARRIED OUT on 5 Dec — first US
+#    military execution since 1961 — not merely "set to go ahead".
+#  - ADDED (after 02:09 UTC): Pakistan mine attack, China tunnel fire,
+#    MI6 chief's Russia/AI warning.
+#  - DROPPED as stale for 5 Dec: Spain election (voted 29 Nov; talks only),
+#    Huang chip-curbs warning (said 1 Dec; the 5 Dec news was the
+#    transcript, less significant than the stories above), Texas hunger
+#    strike (figures disputed by ICE; only 3 detainees sheriff-confirmed).
+# No figures invented. No unconfirmed claims (e.g. Kyiv casualties,
+# Bitcoin moves, Iran friendly-fire claim) are included as fact.
 # ---------------------------------------------------------------------------
 
 DATE_LINE = "SATURDAY  •  5 DECEMBER 2026"
 TITLE = "WORLD NEWS"
 SUBHEAD = "Eight top stories — verified against BBC and The Guardian"
 FOOTER_SOURCES = "Sources: BBC  •  The Guardian"
-FOOTER_NOTE = "Verified 10:09 CST, 5 Dec 2026 (02:09 UTC)  •  Morning edition"
+FOOTER_NOTE = "Verified 08:30 CST, 6 Dec 2026 (00:30 UTC)  •  Final edition"
 
 STORIES = [
     (
-        "US F-16 crashes into sea near Strait of Hormuz",
-        "Jet from USS Abraham Lincoln went down returning from a mission; "
-        "the pilot was rescued by an unmanned vessel. Cause unknown.",
+        "US executes Fort Hood attacker by firing squad",
+        "Nidal Hasan, convicted over the 2009 shooting that killed 13, was "
+        "put to death on Saturday — the first US military execution since 1961.",
     ),
     (
-        "Top US court lets Fort Hood gunman's execution go ahead",
-        "Nidal Hasan, convicted over the 2009 shooting that killed 13, is set "
-        "to face a firing squad on Saturday — the first US military "
-        "firing-squad execution since WWII.",
+        "Eight killed in attack on Pakistan mine",
+        "Gunmen attacked Barrick's Reko Diq copper-gold project in "
+        "Balochistan; three foreigners were among the dead and dozens were "
+        "held hostage.",
     ),
     (
-        "Trump's ex-adviser Bolton given probation",
-        "John Bolton was sentenced to 18 months' probation, a $30,000 fine "
-        "and 500 hours' community service over classified information.",
+        "Tunnel fire in China kills 26",
+        "A truck caught fire in an expressway tunnel in China, killing 26 "
+        "people, state media reported.",
+    ),
+    (
+        "F-16 downed near Strait of Hormuz; pilot rescued",
+        "The US Air Force jet went down on Friday; its pilot was picked up "
+        "by a drone boat. A US official believes a missile hit it; the cause "
+        "is under investigation.",
+    ),
+    (
+        "Bolton jailed for six months over classified files",
+        "Trump's ex-adviser was sentenced to six months in prison and a "
+        "$2.25m fine for retaining classified notes; he must surrender on "
+        "8 February.",
     ),
     (
         "Blast at Russian nuclear centre kills five",
@@ -50,24 +81,15 @@ STORIES = [
         "people; officials say there is no threat.",
     ),
     (
-        "Nvidia chief warns US chip curbs could hand lead to China",
-        "Jensen Huang said blocking exports of the most advanced chips could "
-        "cost the United States its global lead.",
+        "At least 64 killed in riots in Papua, Indonesia",
+        "Unrest after Papua's independence anniversary left 62 dead across "
+        "Papua, 39 of them in Wamena, and two more in Kendari; 69 were injured.",
     ),
     (
-        "Hunger strike at Texas detention centre",
-        "Hundreds of detainees at the El Paso facility, which holds about "
-        "4,000 people, are refusing food in protest.",
-    ),
-    (
-        "At least 62 killed in riots in Wamena, Indonesia",
-        "Unrest in Papua, accompanied by arson, left at least 62 dead, the "
-        "BBC reported; The Guardian reported at least 64.",
-    ),
-    (
-        "Spain's People's Party wins snap election",
-        "Leader Alberto Nunez Feijoo won, but lacks seats to govern alone "
-        "and will need a deal with far-right Vox.",
+        "MI6 chief accuses Russia of sabotage and cyberattacks",
+        "Britain's spy chief said Russia was behind sabotage, assassinations "
+        "and cyberattacks, and warned of the 'catastrophic risks' of AI in "
+        "warfare.",
     ),
 ]
 
